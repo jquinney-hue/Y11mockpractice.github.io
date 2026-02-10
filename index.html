@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS Fundamentals Study Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        
+        .tab-active {
+            border-bottom: 3px solid #ef4444; /* Red theme */
+            color: #b91c1c;
+            background-color: #fef2f2;
+        }
+
+        .tab-inactive {
+            border-bottom: 3px solid transparent;
+            color: #6b7280;
+        }
+
+        .tab-inactive:hover {
+            color: #374151;
+            border-bottom: 3px solid #d1d5db;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quiz-option:checked + label {
+            background-color: #fef2f2;
+            border-color: #ef4444;
+            color: #b91c1c;
+        }
+    </style>
+</head>
+<body class="text-gray-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-shield-virus text-red-600 text-2xl"></i>
+                <h1 class="text-xl font-bold text-gray-900">CS Fundamentals</h1>
+            </div>
+            <div class="text-sm text-gray-500 hidden sm:block">Interactive Study Module</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <!-- Tabs Navigation -->
+        <nav class="flex flex-wrap border-b border-gray-200 bg-white rounded-t-lg shadow-sm overflow-hidden mb-6" aria-label="Tabs">
+            <button onclick="switchTab('threats')" id="tab-threats" class="flex-1 py-4 px-1 text-center font-medium text-sm sm:text-base tab-active transition-colors duration-200">
+                <i class="fa-solid fa-user-secret mr-2"></i>Threats
+            </button>
+            <button onclick="switchTab('clientServer')" id="tab-clientServer" class="flex-1 py-4 px-1 text-center font-medium text-sm sm:text-base tab-inactive transition-colors duration-200">
+                <i class="fa-solid fa-network-wired mr-2"></i>Client-Server
+            </button>
+            <button onclick="switchTab('storage')" id="tab-storage" class="flex-1 py-4 px-1 text-center font-medium text-sm sm:text-base tab-inactive transition-colors duration-200">
+                <i class="fa-solid fa-hard-drive mr-2"></i>Storage
+            </button>
+            <button onclick="switchTab('software')" id="tab-software" class="flex-1 py-4 px-1 text-center font-medium text-sm sm:text-base tab-inactive transition-colors duration-200">
+                <i class="fa-brands fa-windows mr-2"></i>Software
+            </button>
+            <button onclick="switchTab('ethics')" id="tab-ethics" class="flex-1 py-4 px-1 text-center font-medium text-sm sm:text-base tab-inactive transition-colors duration-200">
+                <i class="fa-solid fa-scale-balanced mr-2"></i>Ethics
+            </button>
+            <button onclick="switchTab('embedded')" id="tab-embedded" class="flex-1 py-4 px-1 text-center font-medium text-sm sm:text-base tab-inactive transition-colors duration-200">
+                <i class="fa-solid fa-microchip mr-2"></i>Embedded
+            </button>
+        </nav>
+
+        <!-- Content Area -->
+        <div id="content-area" class="bg-white rounded-b-lg shadow-md p-6 sm:p-8 min-h-[500px]">
+            <!-- Content injected via JS -->
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 text-center text-sm text-gray-400">
+            <p>&copy; 2026 CS Education. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Data Store
+        const topics = {
+            threats: {
+                title: "Network Threats",
+                icon: "fa-user-secret",
+                content: `
+                    <div class="space-y-6 fade-in">
+                        <div class="prose max-w-none text-gray-700">
+                            
+                            <!-- Social Engineering Section -->
+                            <section class="mb-8">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">1. Social Engineering</h2>
+                                <p class="mb-4">Using deception to manipulate users to gain personal data.</p>
+                                
+                                <div class="grid md:grid-cols-3 gap-4">
+                                    <div class="bg-orange-50 p-4 rounded-lg border border-orange-200">
+                                        <h3 class="font-bold text-orange-900 mb-2"><i class="fa-solid fa-eye"></i> Shoulder Surfing</h3>
+                                        <p class="text-sm">Watching a person entering a password and using it to access an account.</p>
+                                    </div>
+                                    <div class="bg-orange-50 p-4 rounded-lg border border-orange-200">
+                                        <h3 class="font-bold text-orange-900 mb-2"><i class="fa-solid fa-envelope-open-text"></i> Phishing</h3>
+                                        <ul class="text-sm list-disc pl-4 space-y-1">
+                                            <li>Fake emails sent to a person.</li>
+                                            <li>Click on link -> Person enters/gives away personal data.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-orange-50 p-4 rounded-lg border border-orange-200">
+                                        <h3 class="font-bold text-orange-900 mb-2"><i class="fa-solid fa-globe"></i> Pharming</h3>
+                                        <ul class="text-sm list-disc pl-4 space-y-1">
+                                            <li>Software redirects user to a <strong>fake website</strong>.</li>
+                                            <li>Person enters/gives away personal data.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Technical Attacks -->
+                            <section class="mb-8">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">2. Technical Threats</h2>
+                                
+                                <div class="bg-red-50 border-l-4 border-red-500 p-5 mb-4">
+                                    <h3 class="font-bold text-red-900 text-lg mb-2">Denial of Service (DoS / DDoS)</h3>
+                                    <p class="mb-2 font-semibold">How it works:</p>
+                                    <ol class="list-decimal pl-5 space-y-1 text-sm text-red-800">
+                                        <li>Multiple requests are sent to a server <strong>simultaneously</strong>.</li>
+                                        <li>The server is flooded with requests (more than it can process).</li>
+                                        <li>This uses all available <strong>bandwidth</strong>.</li>
+                                    </ol>
+                                    <p class="mt-2 font-semibold">The Result:</p>
+                                    <p class="text-sm text-red-800">Server cannot respond -> Server crashes -> <strong>Stops/Slows access</strong> to the network.</p>
+                                </div>
+
+                                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                    <div class="bg-gray-100 p-4 rounded-lg border border-gray-300">
+                                        <h3 class="font-bold text-gray-900 mb-1"><i class="fa-solid fa-user-ninja"></i> The Hacker</h3>
+                                        <p class="text-sm">A person gaining <strong>unauthorised access</strong> to a system/account to <strong>delete, damage, or access data</strong>.</p>
+                                    </div>
+                                    <div class="bg-gray-100 p-4 rounded-lg border border-gray-300">
+                                        <h3 class="font-bold text-gray-900 mb-1"><i class="fa-solid fa-keyboard"></i> Brute Force</h3>
+                                        <p class="text-sm">Trying many different combinations to find a password, usually starting with a list of common passwords.</p>
+                                        <p class="text-xs mt-2 text-gray-500"><i class="fa-solid fa-triangle-exclamation"></i> Warning Sign: You receive an email saying your account has been locked due to too many failed attempts.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div class="bg-gray-100 p-4 rounded-lg border border-gray-300">
+                                        <h3 class="font-bold text-gray-900 mb-1"><i class="fa-solid fa-wifi"></i> Data Interception</h3>
+                                        <p class="text-sm">Also known as a <strong>Man-in-the-Middle</strong> attack. Someone intercepts your data on the way to its destination (often on public Wi-Fi).</p>
+                                    </div>
+                                    <div class="bg-gray-100 p-4 rounded-lg border border-gray-300">
+                                        <h3 class="font-bold text-gray-900 mb-1"><i class="fa-solid fa-database"></i> SQL Injection</h3>
+                                        <p class="text-sm">Injecting code (SQL commands) into <strong>online forms</strong>. This can be used to reveal sensitive information from a database or delete information.</p>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Malware Section -->
+                            <section class="mb-8">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">3. Malware (Malicious Software)</h2>
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div class="bg-white border border-gray-200 p-4 rounded shadow-sm">
+                                        <div class="text-purple-700 font-bold mb-1"><i class="fa-solid fa-virus"></i> Virus</div>
+                                        <p class="text-sm">Software that <strong>replicates and spreads</strong>. It fills disk space and deletes/corrupts data.</p>
+                                    </div>
+
+                                    <div class="bg-white border border-gray-200 p-4 rounded shadow-sm">
+                                        <div class="text-green-700 font-bold mb-1"><i class="fa-solid fa-horse-head"></i> Trojan</div>
+                                        <p class="text-sm">Malware <strong>disguised as legitimate software</strong>. Once installed, it acts as a virus (deleting files or allowing unauthorised access).</p>
+                                    </div>
+                                    
+                                    <div class="bg-white border border-gray-200 p-4 rounded shadow-sm">
+                                        <div class="text-gray-700 font-bold mb-1"><i class="fa-solid fa-eye"></i> Spyware</div>
+                                        <p class="text-sm">Software that looks through user files or sees through the camera. Often uses a <strong>Keylogger</strong> to record key presses and steal passwords.</p>
+                                    </div>
+
+                                    <div class="bg-white border border-gray-200 p-4 rounded shadow-sm">
+                                        <div class="text-blue-700 font-bold mb-1"><i class="fa-solid fa-worm"></i> Worm</div>
+                                        <p class="text-sm">Software that replicates across a <strong>network</strong>. It primarily uses up all the <strong>bandwidth</strong>.</p>
+                                    </div>
+
+                                    <div class="bg-white border border-gray-200 p-4 rounded shadow-sm col-span-2">
+                                        <div class="text-red-700 font-bold mb-1"><i class="fa-solid fa-lock"></i> Ransomware</div>
+                                        <p class="text-sm"><strong>Encrypts/locks</strong> access to data. You cannot access data without paying a <strong>fee/money</strong> to get them decrypted.</p>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Physical Threat -->
+                            <section>
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">4. Physical Threats</h2>
+                                <div class="bg-yellow-50 p-4 rounded border border-yellow-200">
+                                    <p class="font-bold text-yellow-900">Physical Damage</p>
+                                    <p class="text-sm">Damage to hardware (fire, flood, theft, impact) which results in <strong>deletion or corruption of data</strong>.</p>
+                                </div>
+                            </section>
+
+                        </div>
+                    </div>
+                `,
+                questions: [
+                    {
+                        type: "text",
+                        q: "Explain how a Denial of Service (DoS) attack works.",
+                        marks: 3,
+                        markScheme: [
+                            "1 mark: Multiple requests are sent to a server simultaneously / Server is flooded.",
+                            "1 mark: Uses up all bandwidth / More requests than server can process.",
+                            "1 mark: Server crashes / Denies access / Slows down."
+                        ]
+                    },
+                    {
+                        type: "mcq",
+                        q: "Which threat involves software disguising itself as legitimate software?",
+                        options: ["Worm", "Trojan", "Phishing", "Ransomware"],
+                        answer: 1,
+                        explanation: "A Trojan disguises itself as helpful/legitimate software but performs malicious actions once installed."
+                    },
+                    {
+                        type: "text",
+                        q: "Describe the difference between Phishing and Pharming.",
+                        marks: 2,
+                        markScheme: [
+                            "1 mark: Phishing uses fake emails to trick users into clicking links.",
+                            "1 mark: Pharming uses software/malware to redirect users to a fake website automatically."
+                        ]
+                    },
+                    {
+                        type: "text",
+                        q: "What is the primary purpose of Ransomware?",
+                        marks: 2,
+                        markScheme: [
+                            "1 mark: To encrypt/lock data so it cannot be accessed.",
+                            "1 mark: To demand a fee/money to decrypt the files."
+                        ]
+                    },
+                    {
+                        type: "mcq",
+                        q: "What is a 'Brute Force' attack?",
+                        options: ["Physically smashing a computer", "Trying many password combinations to gain access", "Flooding a server with traffic", "Stealing a laptop"],
+                        answer: 1,
+                        explanation: "Brute force involves trying every possible combination (or using a list of common passwords) until the correct one is found."
+                    },
+                    {
+                        type: "text",
+                        q: "Explain what SQL Injection is and what damage it can do.",
+                        marks: 2,
+                        markScheme: [
+                            "1 mark: Injecting malicious code/commands into online forms.",
+                            "1 mark: It can reveal sensitive data (from databases) OR delete information."
+                        ]
+                    },
+                    {
+                        type: "mcq",
+                        q: "Which type of malware uses a Keylogger to steal passwords?",
+                        options: ["Ransomware", "Spyware", "Worm", "Adware"],
+                        answer: 1,
+                        explanation: "Spyware monitors user activity, often using keyloggers to record keystrokes and steal login credentials."
+                    },
+                    {
+                        type: "text",
+                        q: "Describe 'Shoulder Surfing'.",
+                        marks: 2,
+                        markScheme: [
+                            "1 mark: Watching a person enter a password.",
+                            "1 mark: Using that password to access their account."
+                        ]
+                    },
+                    {
+                        type: "text",
+                        q: "Explain how a Worm differs from a Virus in terms of how it spreads.",
+                        marks: 1,
+                        markScheme: [
+                            "1 mark: A Worm replicates across a NETWORK (using bandwidth), whereas a virus replicates within a host file/system."
+                        ]
+                    }
+                ]
+            },
+            clientServer: {
+                title: "Client-Server Model",
+                icon: "fa-network-wired",
+                content: `
+                    <div class="space-y-6 fade-in">
+                        <div class="prose max-w-none text-gray-700">
+                            
+                            <!-- Definition -->
+                            <section class="mb-8 border-b border-gray-200 pb-6">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4">What is the Client-Server Model?</h2>
+                                <p class="mb-4">This is a network architecture where devices are divided into two distinct roles:</p>
+                                
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div class="bg-blue-50 p-5 rounded-lg border border-blue-200">
+                                        <h3 class="font-bold text-blue-900 mb-2"><i class="fa-solid fa-laptop text-blue-600"></i> The Client</h3>
+                                        <p class="text-sm">The computer or device that <strong>requests</strong> data or services.</p>
+                                    </div>
+                                    <div class="bg-green-50 p-5 rounded-lg border border-green-200">
+                                        <h3 class="font-bold text-green-900 mb-2"><i class="fa-solid fa-server text-green-600"></i> The Server</h3>
+                                        <p class="text-sm">The powerful computer that <strong>stores</strong> data, <strong>receives</strong> requests, <strong>processes</strong> them, and sends a response.</p>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Scenario Section -->
+                            <section class="mb-8">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4">Identifying Roles in a Scenario</h2>
+                                <p class="mb-4 text-sm text-gray-600">In an exam, you will often be given a scenario and asked to identify which device is the server and justify why.</p>
+                                
+                                <div class="bg-gray-100 p-5 rounded-lg border-l-4 border-gray-500 mb-6">
+                                    <h3 class="font-bold text-gray-900 mb-2">Scenario: The Artist</h3>
+                                    <p class="italic text-gray-700 mb-4">"An artist uses her computer to upload her new digital paintings to an art website for sale."</p>
+                                    
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <div class="bg-white p-3 rounded shadow-sm">
+                                            <strong class="text-blue-600">The Client:</strong><br>
+                                            The Artist's Computer (Sends the request to upload).
+                                        </div>
+                                        <div class="bg-white p-3 rounded shadow-sm">
+                                            <strong class="text-green-600">The Server:</strong><br>
+                                            The Web Server (Receives and stores the images).
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-yellow-50 p-5 rounded-lg border border-yellow-200">
+                                    <h3 class="font-bold text-yellow-900 mb-2"><i class="fa-solid fa-check-double"></i> Exam Justifications (Max 2 Marks)</h3>
+                                    <p class="text-sm mb-3">When asked <em>"Justify why the Web Server is the server in this scenario"</em>, use these points:</p>
+                                    <ul class="list-disc pl-5 text-sm space-y-2 text-gray-800">
+                                        <li>The images/data are <strong>stored on / hosted on</strong> the Web Server.</li>
+                                        <li>The Web Server <strong>receives the request</strong> (from the artist's computer).</li>
+                                        <li>The Web Server <strong>executes/processes</strong> the request (handling the upload).</li>
+                                        <li>The Web Server <strong>returns a confirmation</strong> or error message.</li>
+                                    </ul>
+                                </div>
+                            </section>
+
+                        </div>
+                    </div>
+                `,
+                questions: [
+                    {
+                        type: "text",
+                        q: "Define the 'Client' in a Client-Server network.",
+                        marks: 1,
+                        markScheme: [
+                            "1 mark: The device that requests data or services from a server."
+                        ]
+                    },
+                    {
+                        type: "text",
+                        q: "Scenario: An artist uploads images to a website.\nIdentify the Server and give two reasons to justify your answer.",
+                        marks: 3,
+                        markScheme: [
+                            "1 mark: Identification: The Web Server.",
+                            "1 mark: Reason 1: It stores/hosts the images.",
+                            "1 mark: Reason 2: It receives/processes the upload request OR sends confirmation back."
+                        ]
+                    },
+                    {
+                        type: "mcq",
+                        q: "Which of the following is NOT a function of a Server?",
+                        options: ["Sending requests to clients", "Storing data", "Processing requests", "Sending responses"],
+                        answer: 0,
+                        explanation: "Clients send requests. Servers receive requests and send responses."
+                    }
+                ]
+            },
+            storage: {
+                title: "Primary & Secondary Storage",
+                icon: "fa-hard-drive",
+                content: `
+                    <div class="space-y-6 fade-in">
+                        <div class="prose max-w-none text-gray-700">
+                            
+                            <!-- Primary Storage -->
+                            <section class="mb-8 border-b border-gray-200 pb-6">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4">1. Primary Storage (Memory)</h2>
+                                <p class="mb-4">Primary storage is needed to store active data, instructions, software, and the OS that the <strong>processor needs to access</strong> immediately.</p>
+                                
+                                <div class="bg-red-50 p-4 mb-4 rounded border-l-4 border-red-500 text-sm">
+                                    <i class="fa-solid fa-triangle-exclamation text-red-600"></i> Without Primary Storage, the computer will not be able to start up or work.
+                                </div>
+
+                                <div class="grid md:grid-cols-3 gap-4">
+                                    <div class="bg-white border border-blue-200 p-4 rounded-lg shadow-sm">
+                                        <h3 class="font-bold text-blue-700 mb-2">RAM (Random Access Memory)</h3>
+                                        <p class="text-sm">Stores <strong>currently running</strong> data, software, and instructions. It is Volatile (data lost when power off).</p>
+                                    </div>
+                                    <div class="bg-white border border-purple-200 p-4 rounded-lg shadow-sm">
+                                        <h3 class="font-bold text-purple-700 mb-2">ROM (Read Only Memory)</h3>
+                                        <p class="text-sm">Stores the <strong>Start-up / Bootstrap</strong> instructions. It is Non-Volatile (data kept when power off).</p>
+                                    </div>
+                                    <div class="bg-white border border-gray-200 p-4 rounded-lg shadow-sm">
+                                        <h3 class="font-bold text-gray-700 mb-2">Cache</h3>
+                                        <p class="text-sm">Stores <strong>frequently used</strong> data and instructions closer to the CPU for faster access.</p>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Secondary Storage -->
+                            <section class="mb-8 border-b border-gray-200 pb-6">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4">2. Secondary Storage</h2>
+                                <p class="mb-4">Secondary storage is needed to store data and files <strong>long-term / permanently</strong>. It stores data not currently being used by the processor.</p>
+                                
+                                <div class="bg-blue-50 p-4 mb-4 rounded border-l-4 border-blue-500 text-sm">
+                                    <i class="fa-solid fa-info-circle text-blue-600"></i> Without Secondary Storage, the user's files/OS would be deleted every time the power is turned off.
+                                </div>
+
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <h3 class="font-bold text-gray-800 mb-2">Devices & Examples</h3>
+                                        <ul class="list-disc pl-5 text-sm space-y-1">
+                                            <li><strong>Magnetic:</strong> Hard Disk Drive (HDD)</li>
+                                            <li><strong>Solid State:</strong> SSD, USB Memory Stick, Flash Memory Card</li>
+                                            <li><strong>Optical:</strong> CD, DVD, Blu-Ray</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-gray-800 mb-2">Data Stored</h3>
+                                        <ul class="list-disc pl-5 text-sm space-y-1">
+                                            <li>Documents / Files</li>
+                                            <li>Installed Software / Applications</li>
+                                            <li>Operating System</li>
+                                            <li>Data moved from RAM to Virtual Memory</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Virtual Memory -->
+                            <section class="mb-6">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4">3. Virtual Memory (VM)</h2>
+                                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-5">
+                                    <h3 class="font-bold text-lg text-yellow-900 mb-2">What is it?</h3>
+                                    <p class="text-sm mb-4">A section of <strong>secondary storage</strong> (e.g., hard drive) is partitioned to act as extra memory.</p>
+                                    
+                                    <h3 class="font-bold text-lg text-yellow-900 mb-2">How it works:</h3>
+                                    <ol class="list-decimal pl-5 text-sm space-y-2 text-yellow-900">
+                                        <li><strong>Trigger:</strong> VM is needed when <strong>RAM is full</strong> (or nearly full).</li>
+                                        <li><strong>Transfer Out:</strong> Inactive data from RAM is transferred into VM to free up space.</li>
+                                        <li><strong>Transfer In:</strong> Data from VM is transferred back to RAM when needed by the CPU.</li>
+                                    </ol>
+                                </div>
+                            </section>
+
+                        </div>
+                    </div>
+                `,
+                questions: [
+                    {
+                        type: "text",
+                        q: "Why is Primary Storage needed in a computer?",
+                        marks: 2,
+                        markScheme: [
+                            "1 mark: To store currently active data/instructions/OS that the processor needs.",
+                            "1 mark: Without it, the computer cannot start up or function."
+                        ]
+                    },
+                    {
+                        type: "text",
+                        q: "Explain the purpose of ROM.",
+                        marks: 1,
+                        markScheme: [
+                            "1 mark: To store start-up / bootstrap instructions (so they are not deleted when power is off)."
+                        ]
+                    },
+                    {
+                        type: "mcq",
+                        q: "Which of the following is an example of Secondary Storage?",
+                        options: ["RAM", "Cache", "SSD", "ROM"],
+                        answer: 2,
+                        explanation: "SSD (Solid State Drive) is a type of secondary storage used for saving files long-term."
+                    },
+                    {
+                        type: "text",
+                        q: "Explain why Secondary Storage is needed.",
+                        marks: 2,
+                        markScheme: [
+                            "1 mark: To store files/data long-term or permanently.",
+                            "1 mark: Data is kept when power is turned off (Non-Volatile)."
+                        ]
+                    },
+                    {
+                        type: "text",
+                        q: "When is Virtual Memory used?",
+                        marks: 2,
+                        markScheme: [
+                            "1 mark: When RAM is full (or nearly full).",
+                            "1 mark: To store data not currently being used by the processor."
+                        ]
+                    },
+                    {
+                        type: "mcq",
+                        q: "Where is Virtual Memory located?",
+                        options: ["In the CPU", "On the Motherboard", "A partition of Secondary Storage", "Inside the RAM chip"],
+                        answer: 2,
+                        explanation: "Virtual Memory is a section of the Hard Drive or SSD (Secondary Storage) that pretends to be RAM."
+                    },
+                    {
+                        type: "text",
+                        q: "List three examples of secondary storage devices.",
+                        marks: 3,
+                        markScheme: [
+                            "1 mark: Hard Drive (HDD)",
+                            "1 mark: SSD / USB Stick / Flash Card",
+                            "1 mark: CD / DVD"
+                        ]
+                    }
+                ]
+            },
+            software: {
+                title: "Types of Software",
+                icon: "fa-brands fa-windows",
+                content: `
+                    <div class="space-y-6 fade-in">
+                        <div class="prose max-w-none text-gray-700">
+                            
+                            <!-- Utility Software Section -->
+                            <section class="mb-8 border-b border-gray-200 pb-6">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4">1. Utility Software</h2>
+                                
+                                <div class="bg-blue-50 border-l-4 border-blue-500 p-5 mb-6">
+                                    <h3 class="font-bold text-blue-900 text-lg mb-2">Definition & Purpose</h3>
+                                    <p class="mb-2">Utility software is system software designed to help analyze, configure, optimize or maintain a computer.</p>
+                                    <p class="font-semibold text-blue-800">It performs "Housekeeping" actions.</p>
+                                </div>
+
+                                <div class="grid gap-4 sm:grid-cols-2">
+                                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                                        <p class="font-bold text-gray-900"><i class="fa-solid fa-broom text-blue-500 mr-2"></i>Housekeeping</p>
+                                        <p class="text-sm text-gray-600">Keeps the system clean and organized.</p>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                                        <p class="font-bold text-gray-900"><i class="fa-solid fa-gauge-high text-green-500 mr-2"></i>Efficiency</p>
+                                        <p class="text-sm text-gray-600">Helps the computer run smoothly/efficiently.</p>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                                        <p class="font-bold text-gray-900"><i class="fa-solid fa-screwdriver-wrench text-gray-500 mr-2"></i>Maintenance</p>
+                                        <p class="text-sm text-gray-600">Monitor, manage, and maintain the system.</p>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                                        <p class="font-bold text-gray-900"><i class="fa-solid fa-stethoscope text-red-500 mr-2"></i>Diagnostics</p>
+                                        <p class="text-sm text-gray-600">Diagnose and fix problems.</p>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Open Source vs Proprietary Section -->
+                            <section class="mb-8">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4">2. Open Source vs Proprietary</h2>
+                                
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <!-- Proprietary -->
+                                    <div class="bg-gray-50 p-5 rounded-lg border border-gray-200 flex flex-col h-full">
+                                        <h3 class="font-bold text-gray-800 flex items-center gap-2 mb-3">
+                                            <i class="fa-solid fa-copyright text-red-600"></i> Proprietary Software
+                                        </h3>
+                                        <p class="text-sm mb-4">Software where the source code is hidden. Users cannot edit or change it. (e.g., Microsoft Office, Adobe Photoshop)</p>
+                                        
+                                        <div class="mt-auto">
+                                            <h4 class="font-bold text-xs uppercase text-red-700 mb-2 tracking-wider">Benefits for Creators</h4>
+                                            <ul class="text-sm space-y-2">
+                                                <li class="flex items-start"><i class="fa-solid fa-sack-dollar text-green-500 mt-1 mr-2"></i> <span><strong>Earn Money:</strong> Sell for a fee or subscription.</span></li>
+                                                <li class="flex items-start"><i class="fa-solid fa-shield-halved text-blue-500 mt-1 mr-2"></i> <span><strong>Security:</strong> No one can see code to insert malware or copy/resell it.</span></li>
+                                                <li class="flex items-start"><i class="fa-solid fa-gavel text-gray-500 mt-1 mr-2"></i> <span><strong>Control:</strong> Protects Intellectual Property and restricts unauthorized use.</span></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <!-- Open Source -->
+                                    <div class="bg-gray-50 p-5 rounded-lg border border-gray-200 flex flex-col h-full">
+                                        <h3 class="font-bold text-gray-800 flex items-center gap-2 mb-3">
+                                            <i class="fa-brands fa-linux text-green-600"></i> Open Source Software
+                                        </h3>
+                                        <p class="text-sm mb-4">Software where the source code is freely available. Users can view and edit it. (e.g., Linux, Firefox, Python)</p>
+                                        
+                                        <div class="mt-auto">
+                                            <h4 class="font-bold text-xs uppercase text-green-700 mb-2 tracking-wider">Benefits for Users</h4>
+                                            <ul class="text-sm space-y-2">
+                                                <li class="flex items-start"><i class="fa-solid fa-wrench text-gray-500 mt-1 mr-2"></i> <span><strong>Customisation:</strong> Users can edit code to tailor/improve it.</span></li>
+                                                <li class="flex items-start"><i class="fa-solid fa-users text-blue-500 mt-1 mr-2"></i> <span><strong>Collaboration:</strong> Anyone can fix errors/bugs.</span></li>
+                                                <li class="flex items-start"><i class="fa-solid fa-tag text-green-500 mt-1 mr-2"></i> <span><strong>Free & Redistributable:</strong> Accessible to all and can be shared with changes.</span></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                        </div>
+                    </div>
+                `,
+                questions: [
+                    {
+                        type: "text",
+                        q: "Define Utility Software and give two of its main uses.",
+                        marks: 3,
+                        markScheme: [
+                            "1 mark: Definition: Software that performs housekeeping actions / maintains the computer.",
+                            "1 mark: Use 1: To monitor/manage/maintain the system.",
+                            "1 mark: Use 2: To help the computer run smoothly/efficiently OR To diagnose/fix problems."
+                        ]
+                    },
+                    {
+                        type: "text",
+                        q: "What is the main difference between Open Source and Proprietary software regarding the 'Source Code'?",
+                        marks: 2,
+                        markScheme: [
+                            "1 mark: Proprietary: Source code is hidden/users cannot edit it.",
+                            "1 mark: Open Source: Source code is freely available/users can view and edit it."
+                        ]
+                    },
+                    {
+                        type: "text",
+                        q: "Give two benefits to the CREATOR of releasing software as Proprietary.",
+                        marks: 2,
+                        markScheme: [
+                            "1 mark: Can earn money (selling fees/licenses).",
+                            "1 mark: Protects Intellectual Property / Prevents copying / Prevents malware insertion."
+                        ]
+                    },
+                    {
+                        type: "text",
+                        q: "Give two benefits to the USER of Open Source software.",
+                        marks: 2,
+                        markScheme: [
+                            "1 mark: Can customize/tailor the software to their needs.",
+                            "1 mark: Free to use / Can learn from the code / Community can fix bugs."
+                        ]
+                    }
+                ]
+            },
+            ethics: {
+                title: "Ethical Issues (8-Mark Guide)",
+                icon: "fa-scale-balanced",
+                content: `
+                    <div class="space-y-6 fade-in">
+                        <div class="prose max-w-none text-gray-700">
+                            
+                            <!-- Introduction -->
+                            <section class="mb-8 border-b border-gray-200 pb-6">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4">Mastering the 8-Mark Question</h2>
+                                <p class="mb-4">Ethical questions often require an <strong>extended answer</strong>. You cannot just list bullet points. You must discuss the impacts (Positive and Negative) covering Ethics, Privacy, and Legal issues.</p>
+                                
+                                <div class="bg-yellow-50 p-4 border-l-4 border-yellow-500 mb-6">
+                                    <h3 class="font-bold text-yellow-900 text-lg">The Scenario</h3>
+                                    <p class="italic text-gray-700">"A Secondary School is upgrading its security system to use <strong>Facial Recognition</strong>. It will scan students' faces to take attendance in class and allow them to pay for lunch without a card."</p>
+                                    <p class="mt-2 font-bold">Discuss the positive and negative impacts of this upgrade including: Ethical, Privacy, and Legal issues.</p>
+                                </div>
+                            </section>
+
+                            <!-- Step by Step Walkthrough -->
+                            <section class="mb-8">
+                                <h3 class="font-bold text-xl text-gray-800 mb-4">Step-by-Step Walkthrough</h3>
+
+                                <div class="space-y-4">
+                                    <!-- Step 1 -->
+                                    <div class="bg-white border border-green-200 rounded-lg p-4 shadow-sm">
+                                        <h4 class="font-bold text-green-700 mb-2">Step 1: The Positives (Benefits)</h4>
+                                        <p class="text-sm text-gray-600 mb-2">Think about Efficiency and Security.</p>
+                                        <div class="bg-gray-50 p-3 rounded text-sm italic">
+                                            "One major benefit is <strong>increased security</strong>. The system can instantly identify unauthorised strangers on school grounds, keeping students safe. Additionally, it improves <strong>efficiency</strong>; attendance is taken instantly, saving teaching time, and lunch queues move faster as students don't need to find cash or cards."
+                                        </div>
+                                    </div>
+
+                                    <!-- Step 2 -->
+                                    <div class="bg-white border border-red-200 rounded-lg p-4 shadow-sm">
+                                        <h4 class="font-bold text-red-700 mb-2">Step 2: The Negatives (Ethics & Privacy)</h4>
+                                        <p class="text-sm text-gray-600 mb-2">Think about "Big Brother", Bias, and Consent.</p>
+                                        <div class="bg-gray-50 p-3 rounded text-sm italic">
+                                            "However, this raises serious <strong>privacy concerns</strong>. Students may feel constantly watched, invading their privacy. Ethically, there is an issue of <strong>consent</strong>; minors cannot easily opt-out. Furthermore, facial recognition software can have <strong>bias</strong>, sometimes struggling to accurately identify people with darker skin tones, which could lead to discrimination."
+                                        </div>
+                                    </div>
+
+                                    <!-- Step 3 -->
+                                    <div class="bg-white border border-blue-200 rounded-lg p-4 shadow-sm">
+                                        <h4 class="font-bold text-blue-700 mb-2">Step 3: Legal Issues</h4>
+                                        <p class="text-sm text-gray-600 mb-2">Always mention the <strong>Data Protection Act (2018)</strong>.</p>
+                                        <div class="bg-gray-50 p-3 rounded text-sm italic">
+                                            "Legally, the school must comply with the <strong>Data Protection Act 2018</strong>. Biometric data is extremely sensitive. If the database is hacked, students cannot change their faces like they can a password. The school must ensure data is stored securely and used fairly."
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Step 4 -->
+                                    <div class="bg-white border border-gray-300 rounded-lg p-4 shadow-sm">
+                                        <h4 class="font-bold text-gray-800 mb-2">Step 4: Conclusion</h4>
+                                        <p class="text-sm text-gray-600 mb-2">Weigh it up.</p>
+                                        <div class="bg-gray-50 p-3 rounded text-sm italic">
+                                            "In conclusion, while the system offers speed and safety, the risk to student privacy and the security of biometric data might outweigh the benefits unless strict legal safeguards are in place."
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                        </div>
+                    </div>
+                `,
+                questions: [
+                    {
+                        type: "text",
+                        q: "Practice 8-Mark Question:\n\n'A city council is installing smart cameras on all public buses. These cameras use AI to track passenger numbers and identify anti-social behaviour automatically.'\n\nDiscuss the impacts including Ethical, Privacy, and Legal issues.",
+                        marks: 8,
+                        markScheme: [
+                            "<strong>Level 3 (6-8 Marks):</strong> Detailed discussion of both sides, covering Ethics, Privacy AND Law. Clear structure.",
+                            "<strong>Level 2 (3-5 Marks):</strong> Discusses some impacts but may miss one area (e.g., Law) or lacks detail.",
+                            "<strong>Level 1 (1-2 Marks):</strong> Basic statements (e.g., 'It invades privacy') without explanation.",
+                            "<br><strong>Key Points to Include:</strong>",
+                            "- <strong>Positive:</strong> Safer travel, deterrent for crime, better bus scheduling (efficiency).",
+                            "- <strong>Privacy:</strong> Passengers being tracked across the city, lack of consent to be filmed.",
+                            "- <strong>Ethical:</strong> AI might incorrectly flag innocent behaviour as 'anti-social' (Bias).",
+                            "- <strong>Legal:</strong> Must follow Data Protection Act. Footage must be stored securely and deleted after a set time."
+                        ]
+                    }
+                ]
+            },
+            embedded: {
+                title: "Embedded Systems",
+                icon: "fa-microchip",
+                content: `
+                    <div class="space-y-6 fade-in">
+                        <div class="prose max-w-none text-gray-700">
+                            
+                            <!-- Definition -->
+                            <section class="mb-8 border-b border-gray-200 pb-6">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4">What is an Embedded System?</h2>
+                                <div class="bg-purple-50 p-4 border-l-4 border-purple-500 mb-4">
+                                    <p class="font-medium text-purple-900">An embedded system is a computer system that is built into (embedded in) another device.</p>
+                                </div>
+                                <p class="text-sm">It is designed to perform a <strong>dedicated function</strong> within a larger mechanical or electrical system.</p>
+                            </section>
+
+                            <!-- Characteristics -->
+                            <section class="mb-8 border-b border-gray-200 pb-6">
+                                <h2 class="text-xl font-bold text-gray-900 mb-4">Key Characteristics</h2>
+                                <div class="grid md:grid-cols-3 gap-4">
+                                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                                        <div class="text-red-500 text-lg mb-2"><i class="fa-solid fa-list-check"></i></div>
+                                        <h3 class="font-bold text-gray-800 mb-1">Limited Functions</h3>
+                                        <p class="text-sm text-gray-600">The system only checks specific things (e.g., checking light levels to turn headlights on/off).</p>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                                        <div class="text-blue-500 text-lg mb-2"><i class="fa-solid fa-microchip"></i></div>
+                                        <h3 class="font-bold text-gray-800 mb-1">Dedicated Microprocessor</h3>
+                                        <p class="text-sm text-gray-600">It contains a CPU that is only responsible for checking that specific task.</p>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                                        <div class="text-gray-500 text-lg mb-2"><i class="fa-solid fa-lock"></i></div>
+                                        <h3 class="font-bold text-gray-800 mb-1">Hard to Change</h3>
+                                        <p class="text-sm text-gray-600">The function is fixed. The user cannot use a car's light system to browse the web.</p>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Examples -->
+                            <section class="mb-6">
+                                <h2 class="text-xl font-bold text-gray-900 mb-4">Examples in a Modern Car</h2>
+                                <p class="mb-4 text-sm text-gray-600">Modern cars are full of embedded systems. Each of these is a separate mini-computer.</p>
+                                
+                                <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-lightbulb mr-2 text-yellow-500"></i> Auto Lights</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-cloud-rain mr-2 text-blue-500"></i> Auto Wipers</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-location-dot mr-2 text-red-500"></i> Sat Nav / GPS</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-snowflake mr-2 text-blue-300"></i> Climate Control</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-music mr-2 text-purple-500"></i> Infotainment</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-road mr-2 text-gray-500"></i> Lane Assist</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-car-side mr-2 text-green-500"></i> Auto-Park</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-gauge-high mr-2 text-orange-500"></i> Cruise Control</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-video mr-2 text-gray-700"></i> Dashcam</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-gears mr-2 text-gray-600"></i> Engine Management</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-hand mr-2 text-red-600"></i> Auto-Brake</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-eye mr-2 text-blue-600"></i> Follow-me</div>
+                                </div>
+                            </section>
+
+                            <!-- Home Examples -->
+                            <section class="mb-6">
+                                <h2 class="text-xl font-bold text-gray-900 mb-4">Examples in a Smart Home</h2>
+                                <p class="mb-4 text-sm text-gray-600">Homes are filled with devices dedicated to specific tasks.</p>
+                                
+                                <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-soap mr-2 text-blue-400"></i> Washing Machine</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-fire-burner mr-2 text-orange-500"></i> Microwave</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-tv mr-2 text-gray-800"></i> Smart TV</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-temperature-three-quarters mr-2 text-red-500"></i> Central Heating</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-sink mr-2 text-blue-600"></i> Dishwasher</div>
+                                    <div class="bg-gray-50 p-3 rounded border border-gray-200 text-sm flex items-center"><i class="fa-solid fa-robot mr-2 text-gray-500"></i> Robot Vacuum</div>
+                                </div>
+                            </section>
+
+                        </div>
+                    </div>
+                `,
+                questions: [
+                    {
+                        type: "text",
+                        q: "Explain what an Embedded System is.",
+                        marks: 2,
+                        markScheme: [
+                            "1 mark: A computer system built into/embedded in another device.",
+                            "1 mark: Designed to perform a dedicated function."
+                        ]
+                    },
+                    {
+                        type: "text",
+                        q: "Identify three examples of embedded systems found in a modern car.",
+                        marks: 3,
+                        markScheme: [
+                            "Any 3 from: Auto lights, Auto wipers, Sat Nav, Climate control, Lane assist, Cruise control, Auto-park, Engine management, Dashcam, etc."
+                        ]
+                    },
+                    {
+                        type: "text",
+                        q: "Identify two examples of embedded systems found in a kitchen.",
+                        marks: 2,
+                        markScheme: [
+                            "Any 2 from: Washing Machine, Microwave, Dishwasher, Fridge, Coffee Machine, etc."
+                        ]
+                    },
+                    {
+                        type: "text",
+                        q: "Embedded systems have 'Limited Functions'. Explain what this means using an example.",
+                        marks: 2,
+                        markScheme: [
+                            "1 mark: The system is designed to do only one specific job.",
+                            "1 mark: Example: e.g. An Auto-light system only checks light levels to turn lights on/off, it cannot do anything else."
+                        ]
+                    },
+                    {
+                        type: "text",
+                        q: "Why do embedded systems use a 'Dedicated Microprocessor'?",
+                        marks: 1,
+                        markScheme: [
+                            "1 mark: Because there is a microprocessor that is ONLY checking that specific task (e.g. only checking the lights)."
+                        ]
+                    }
+                ]
+            }
+        };
+
+        let currentTopic = 'threats';
+        let viewMode = 'learn'; // 'learn' or 'quiz'
+        let quizSubmitted = false;
+        let totalMaxScore = 0;
+        let currentScore = 0;
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            switchTab('threats');
+        });
+
+        function switchTab(topicKey) {
+            currentTopic = topicKey;
+            viewMode = 'learn'; 
+            quizSubmitted = false;
+            
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.className = "flex-1 py-4 px-1 text-center font-medium text-sm sm:text-base tab-inactive transition-colors duration-200";
+            });
+            const activeBtn = document.getElementById(`tab-${topicKey}`);
+            if(activeBtn) {
+                activeBtn.className = "flex-1 py-4 px-1 text-center font-medium text-sm sm:text-base tab-active transition-colors duration-200";
+            }
+
+            renderContent();
+        }
+
+        function toggleView(mode) {
+            viewMode = mode;
+            if(mode === 'quiz') quizSubmitted = false;
+            renderContent();
+        }
+
+        function renderContent() {
+            const data = topics[currentTopic];
+            const container = document.getElementById('content-area');
+
+            let html = `
+                <div class="flex justify-between items-center mb-6 border-b border-gray-100 pb-4">
+                    <h2 class="text-3xl font-bold text-gray-800">${data.title}</h2>
+                    <div class="flex bg-gray-100 p-1 rounded-lg">
+                        <button onclick="toggleView('learn')" class="${viewMode === 'learn' ? 'bg-white text-red-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'} px-4 py-2 rounded-md text-sm font-medium transition-all duration-200">
+                            <i class="fa-solid fa-book-open mr-2"></i>Study
+                        </button>
+                        <button onclick="toggleView('quiz')" class="${viewMode === 'quiz' ? 'bg-white text-red-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'} px-4 py-2 rounded-md text-sm font-medium transition-all duration-200" ${data.questions.length === 0 ? 'disabled' : ''}>
+                            <i class="fa-solid fa-clipboard-question mr-2"></i>Quiz
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            if (viewMode === 'learn') {
+                html += data.content;
+                if(data.questions.length > 0) {
+                    html += `
+                        <div class="mt-8 pt-6 border-t border-gray-100 flex justify-end">
+                            <button onclick="toggleView('quiz')" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg shadow transition transform hover:scale-105">
+                                Ready for Quiz? <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    `;
+                }
+            } else {
+                html += renderQuiz(data.questions);
+            }
+
+            container.innerHTML = html;
+        }
+
+        function renderQuiz(questions) {
+            let quizHtml = '<div class="space-y-8 fade-in" id="quiz-form">';
+            totalMaxScore = 0;
+            currentScore = 0;
+            
+            questions.forEach((q, index) => {
+                const qType = q.type || 'mcq'; 
+                const qMarks = q.marks || 1;
+                totalMaxScore += qMarks;
+
+                quizHtml += `
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 question-block relative" id="q-block-${index}">
+                        <div class="flex justify-between items-start mb-4">
+                            <p class="font-semibold text-lg text-gray-800 pr-4">${index + 1}. ${q.q}</p>
+                            <span class="text-xs font-bold text-gray-500 bg-gray-200 px-2 py-1 rounded">
+                                ${qMarks} Mark${qMarks > 1 ? 's' : ''}
+                            </span>
+                        </div>
+                `;
+
+                if (qType === 'mcq') {
+                    quizHtml += `
+                        <div class="space-y-3">
+                            ${q.options.map((opt, optIndex) => `
+                                <div class="flex items-center">
+                                    <input type="radio" id="q${index}_opt${optIndex}" name="q${index}" value="${optIndex}" class="quiz-option hidden peer">
+                                    <label for="q${index}_opt${optIndex}" class="w-full p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 peer-checked:ring-2 peer-checked:ring-red-500 peer-checked:border-red-500 transition-all">
+                                        ${opt}
+                                    </label>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div id="feedback-${index}" class="hidden mt-4 p-4 rounded-md text-sm"></div>
+                    `;
+                } else if (qType === 'text') {
+                    quizHtml += `
+                        <div class="space-y-3">
+                            <textarea id="q${index}_text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500" rows="3" placeholder="Type your answer here..."></textarea>
+                        </div>
+                        
+                        <!-- Mark Scheme Section (Hidden initially) -->
+                        <div id="feedback-${index}" class="hidden mt-4 border-t border-gray-200 pt-4">
+                            <div class="bg-green-50 text-green-900 p-4 rounded-md mb-3">
+                                <h4 class="font-bold text-sm mb-2"><i class="fa-solid fa-check-double mr-1"></i> Mark Scheme:</h4>
+                                <ul class="list-disc pl-5 text-sm space-y-1">
+                                    ${q.markScheme.map(m => `<li>${m}</li>`).join('')}
+                                </ul>
+                            </div>
+                            
+                            <div class="flex items-center justify-between bg-white p-3 rounded border border-gray-200 shadow-sm">
+                                <label class="text-sm font-semibold text-gray-700">Self-Mark your answer:</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="number" id="q${index}_score" min="0" max="${qMarks}" value="0" 
+                                           class="w-16 p-1 text-center border border-gray-300 rounded focus:ring-red-500 focus:border-red-500"
+                                           onchange="updateTotalScore()">
+                                    <span class="text-sm text-gray-500 font-bold">/ ${qMarks}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                quizHtml += `</div>`;
+            });
+
+            quizHtml += `
+                <div class="sticky bottom-0 bg-white border-t border-gray-200 p-4 -mx-6 sm:-mx-8 mt-6 shadow-lg z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                     <button id="submit-btn" onclick="checkAnswers()" class="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-lg shadow transition transform hover:-translate-y-1">
+                        Submit & Reveal Answers
+                    </button>
+                    
+                    <div id="score-panel" class="hidden flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                        <div class="text-right">
+                            <div class="text-xs text-gray-500 uppercase font-semibold">Total Score</div>
+                            <div class="text-2xl font-bold text-gray-900" id="total-score-display">0 / ${totalMaxScore}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+            
+            return quizHtml;
+        }
+
+        function checkAnswers() {
+            if (quizSubmitted) return;
+            
+            const data = topics[currentTopic];
+            const questions = data.questions;
+            let autoScore = 0;
+            let allMcqAnswered = true;
+
+            // First Pass: Validation for MCQs
+            questions.forEach((q, index) => {
+                if ((!q.type || q.type === 'mcq') && !document.querySelector(`input[name="q${index}"]:checked`)) {
+                    allMcqAnswered = false;
+                    document.getElementById(`q-block-${index}`).classList.add('ring-2', 'ring-red-200');
+                }
+            });
+
+            if (!allMcqAnswered) {
+                alert("Please answer all multiple choice questions before submitting.");
+                return;
+            }
+
+            quizSubmitted = true;
+            document.getElementById('submit-btn').style.display = 'none';
+            document.getElementById('score-panel').classList.remove('hidden');
+
+            questions.forEach((q, index) => {
+                const blockEl = document.getElementById(`q-block-${index}`);
+                const feedbackEl = document.getElementById(`feedback-${index}`);
+                blockEl.classList.remove('ring-2', 'ring-red-200');
+
+                if (!q.type || q.type === 'mcq') {
+                    // Disable Inputs
+                    document.querySelectorAll(`input[name="q${index}"]`).forEach(el => el.disabled = true);
+                    
+                    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                    const userVal = parseInt(selected.value);
+                    feedbackEl.classList.remove('hidden');
+
+                    if (userVal === q.answer) {
+                        autoScore += (q.marks || 1);
+                        feedbackEl.className = "mt-4 p-4 rounded-md text-sm bg-green-100 text-green-800 border border-green-200";
+                        feedbackEl.innerHTML = `<strong><i class="fa-solid fa-check-circle"></i> Correct!</strong> ${q.explanation}`;
+                    } else {
+                        feedbackEl.className = "mt-4 p-4 rounded-md text-sm bg-red-100 text-red-800 border border-red-200";
+                        feedbackEl.innerHTML = `<strong><i class="fa-solid fa-times-circle"></i> Incorrect.</strong> ${q.explanation}`;
+                    }
+                } else if (q.type === 'text') {
+                    // Disable Textarea
+                    document.getElementById(`q${index}_text`).disabled = true;
+                    feedbackEl.classList.remove('hidden');
+                    blockEl.classList.add('ring-1', 'ring-blue-200');
+                }
+            });
+
+            currentScore = autoScore;
+            updateTotalScoreDisplay();
+        }
+
+        function updateTotalScore() {
+            const data = topics[currentTopic];
+            let newScore = 0;
+
+            data.questions.forEach((q, index) => {
+                if (!q.type || q.type === 'mcq') {
+                    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                    if (selected && parseInt(selected.value) === q.answer) {
+                        newScore += (q.marks || 1);
+                    }
+                } else if (q.type === 'text') {
+                    const inputEl = document.getElementById(`q${index}_score`);
+                    if (inputEl) {
+                        let val = parseInt(inputEl.value) || 0;
+                        if (val < 0) val = 0;
+                        if (val > q.marks) val = q.marks;
+                        inputEl.value = val;
+                        newScore += val;
+                    }
+                }
+            });
+
+            currentScore = newScore;
+            updateTotalScoreDisplay();
+        }
+
+        function updateTotalScoreDisplay() {
+            const display = document.getElementById('total-score-display');
+            const percentage = Math.round((currentScore / totalMaxScore) * 100);
+            
+            let colorClass = 'text-gray-900';
+            if (quizSubmitted) {
+                if (percentage >= 70) colorClass = 'text-green-600';
+                else if (percentage >= 40) colorClass = 'text-orange-600';
+                else colorClass = 'text-red-600';
+            }
+
+            display.innerHTML = `<span class="${colorClass}">${currentScore}</span> / ${totalMaxScore} <span class="text-sm font-normal text-gray-500">(${percentage}%)</span>`;
+        }
+    </script>
+</body>
+</html>
